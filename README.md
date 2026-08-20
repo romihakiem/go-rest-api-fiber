@@ -2,7 +2,7 @@
 
 REST API skeleton menggunakan **[Fiber](https://gofiber.io/)**, **MySQL + GORM**, **JWT authentication**, full **CRUD**, dan **graceful shutdown**.
 
-Struktur dan fitur setara dengan 5 skeleton sebelumnya (native/httprouter/Gorilla Mux/Gin/Echo). Yang paling beda dari Fiber: framework ini dibangun di atas **[fasthttp](https://github.com/valyala/fasthttp)**, bukan `net/http` standar Go — jadi **tidak kompatibel langsung** dengan `http.Handler`/middleware `net/http` biasa, tapi sebagai gantinya jauh lebih cepat untuk beban request tinggi.
+Struktur dan fitur setara dengan skeleton lainnya (native/httprouter/Gorilla Mux/Gin/Echo). Yang paling beda dari Fiber: framework ini dibangun di atas **[fasthttp](https://github.com/valyala/fasthttp)**, bukan `net/http` standar Go — jadi **tidak kompatibel langsung** dengan `http.Handler`/middleware `net/http` biasa, tapi sebagai gantinya jauh lebih cepat untuk beban request tinggi.
 
 ## Fitur
 
@@ -222,6 +222,8 @@ curl -X DELETE http://localhost:8080/api/items/1 \
 
 ### Response Format
 
+Semua response mengikuti format standar:
+
 ```json
 {
     "success": true,
@@ -261,5 +263,4 @@ return utils.Success(c, fiber.StatusOK, "OK", fiber.Map{
 - Tambahkan `AdminOnly` pada route yang butuh akses admin saja, contoh: `items.Delete("/:id", middleware.AuthMiddleware, middleware.AdminOnly, itemHandler.Delete)`.
 - Karena Fiber berbasis fasthttp, **library berbasis `net/http.Handler`/`http.ResponseWriter` standar tidak bisa dipakai langsung** (mis. middleware net/http generik) — cari versi khusus Fiber, atau pakai adapter seperti `github.com/gofiber/adaptor`.
 - Untuk validasi payload otomatis, pasang `go-playground/validator` secara manual (dipanggil di handler setelah `c.BodyParser`), karena Fiber tidak punya validasi bawaan seperti tag `binding` di Gin.
-- Untuk dokumentasi Swagger otomatis, Fiber juga bisa dipasangi `swaggo/swag` + `gofiber/swagger` dengan pola anotasi yang sama seperti pada skeleton Gin.
 - Untuk refresh token / token blacklist, tambahkan tabel `refresh_tokens` dan endpoint terkait.
